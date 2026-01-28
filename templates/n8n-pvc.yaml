@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Values.n8n.persistence.pvc.name }}
+  namespace: {{ include "n8n.namespace" . }}
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: {{ .Values.n8n.persistence.pvc.storageClass }}
+  resources:
+    requests:
+      storage: {{ .Values.n8n.persistence.pvc.size }}

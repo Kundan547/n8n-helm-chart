@@ -1,0 +1,43 @@
+global:
+  namespace: n8n
+
+secret:
+  name: n8n-secret
+
+n8n:
+  name: n8n
+  replicas: 1
+  image:
+    repository: n8nio/n8n
+    tag: 2.4.6
+  service:
+    type: NodePort
+    port: 5678
+    nodePort: 30089
+  persistence:
+    enabled: true
+    pvc:
+      name: n8n-pvc
+      size: 5Gi
+      storageClass: local-path
+  env:
+    N8N_SECURE_COOKIE: "false"
+
+postgres:
+  name: postgres
+  image:
+    repository: bitnamilegacy/postgresql
+    tag: 16.3.0-debian-12-r0
+  service:
+    type: NodePort
+    port: 5432
+    nodePort: 30432
+  auth:
+    username: n8n
+    password: "mQ0@0N$8n}57"   # <-- wrap in quotes for YAML safety
+    database: n8n
+  persistence:
+    pvc:
+      name: postgres-pvc
+      size: 5Gi
+      storageClass: local-path
